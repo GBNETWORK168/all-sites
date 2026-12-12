@@ -108,6 +108,6 @@ fetch("sites.json?t="+Date.now()).then(function(r){return r.json()}).then(functi
  DATA=d;$("total").textContent=d.count;$("ver").textContent=d.version;$("scan").textContent="最後掃描 "+d.last_scan;chips();render();
 }).catch(function(){$("out").innerHTML='<div class="empty">無法載入 sites.json</div>'});
 })();
-<\/script>
+</script>
 </body>
 </html>
