@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI 助理網站整合入口</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#1a2433;--sub:#5a6575;--line:#e2e7ef;--pri:#0a5c9e;--pri2:#1b8fd1;--warn:#c9760a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}
+header{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{margin:0;font-size:26px}
+.meta{margin-top:8px;font-size:14px;opacity:.95;display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta b{font-size:16px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+#q{width:100%;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+#q:focus{border-color:var(--pri2);box-shadow:0 0 0 3px rgba(27,143,209,.18)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip small{opacity:.7;margin-left:4px}
+.row2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--sub);padding:4px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--pri);color:#fff}
+main{padding:8px 16px 48px}
+h2{font-size:18px;margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--pri)}
+h2 small{color:var(--sub);font-weight:400;margin-left:6px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .12s,box-shadow .12s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(10,50,90,.1)}
+.name{font-weight:700;font-size:16px}
+.desc{font-size:14px;color:var(--sub);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#eaf3fb;color:var(--pri)}
+.tag.host{background:#eef0f4;color:#4a5566}
+.tag.auth{background:#fff1dc;color:var(--warn)}
+.tag.new{background:#e3f6e8;color:#1b7a3a}
+.tag.sub{background:#f3ecfb;color:#6a3fa0}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:#8a94a3;gap:8px}
+.url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+footer{text-align:center;color:#8a94a3;font-size:13px;padding:16px}
+@media(max-width:520px){h1{font-size:22px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>AI 助理網站整合入口</h1>
+<div class="meta"><span>共收錄 <b id="total">—</b> 個網站</span><span id="ver">版本 —</span><span id="scan">最後掃描 —</span></div>
+</div></header>
+<div class="tools"><div class="wrap">
+<input id="q" type="search" placeholder="搜尋站名、簡介、分類、網址…" autocomplete="off">
+<div class="chips" id="chips"></div>
+<div class="row2">
+<span>排序：</span>
+<span class="seg" id="sortseg"><button data-s="cat" class="on">依分類</button><button data-s="upd">依最近更新</button><button data-s="new">依最新收錄</button></span>
+<label><input type="checkbox" id="hidesub"> 隱藏子工具頁（只看獨立站）</label>
+<span id="count"></span>
+</div>
+</div></div>
+<main><div class="wrap" id="out"></div></main>
+<footer>資料來自 sites.json，由 sync_sites.py 自動掃描更新；標「需登入」的站需要帳號才能使用。</footer>
+<script>
+(function(){
+var DATA=null,cat="全部",sort="cat";
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hostPath(u){return u.replace(/^https?:\/\//,"").replace(/\/$/,"")}
+function isNew(s){if(!s.added)return false;var d=(Date.now()-new Date(s.added+"T00:00:00+08:00"))/864e5;return d<=14}
+function card(s){
+ var t='<span class="tag">'+esc(s.category)+'</span><span class="tag host">'+esc(s.host)+'</span>';
+ if(s.kind==="子工具")t+='<span class="tag sub">子工具'+(s.parent?'・'+esc(s.parent):'')+'</span>';
+ if(s.auth)t+='<span class="tag auth">🔒 需登入</span>';
+ if(isNew(s))t+='<span class="tag new">新收錄</span>';
+ return '<a class="card" href="'+esc(s.url)+'" target="_blank" rel="noopener"><div class="name">'+esc(s.name)+'</div><div class="tags">'+t+'</div><div class="desc">'+esc(s.desc)+'</div><div class="foot"><span class="url">'+esc(hostPath(s.url))+'</span><span>'+(s.updated?'更新 '+esc(s.updated):'')+'</span></div></a>';
+}
+function match(s,q){if(!q)return true;var h=(s.name+" "+s.desc+" "+s.category+" "+s.url+" "+s.host+" "+(s.parent||"")).toLowerCase();return q.toLowerCase().split(/\s+/).every(function(w){return h.indexOf(w)>=0})}
+function render(){
+ var q=$("q").value.trim(),hs=$("hidesub").checked;
+ var list=DATA.sites.filter(function(s){return(cat==="全部"||s.category===cat)&&match(s,q)&&!(hs&&s.kind==="子工具")});
+ $("count").textContent="顯示 "+list.length+" 個";
+ var out="";
+ if(!list.length){$("out").innerHTML='<div class="empty">找不到符合的網站，換個關鍵字試試</div>';return}
+ if(sort==="cat"){
+  var recent=list.filter(isNew).sort(function(a,b){return b.added<a.added?-1:1}).slice(0,8);
+  if(recent.length&&!q&&cat==="全部")out+='<h2>🆕 最新收錄<small>近 14 天加入</small></h2><div class="grid">'+recent.map(card).join("")+'</div>';
+  DATA.categories.forEach(function(c){var l=list.filter(function(s){return s.category===c});if(l.length)out+='<h2>'+esc(c)+'<small>'+l.length+' 個</small></h2><div class="grid">'+l.map(card).join("")+'</div>'});
+ }else{
+  var k=sort==="upd"?"updated":"added";
+  var l=list.slice().sort(function(a,b){return String(b[k]||"").localeCompare(String(a[k]||""))||a.name.localeCompare(b.name)});
+  out='<h2>'+(sort==="upd"?"依最近更新":"依最新收錄")+'<small>新到舊</small></h2><div class="grid">'+l.map(card).join("")+'</div>';
+ }
+ $("out").innerHTML=out;
+}
+function chips(){
+ var cnt={};DATA.sites.forEach(function(s){cnt[s.category]=(cnt[s.category]||0)+1});
+ var h='<button class="chip'+(cat==="全部"?' on':'')+'" data-c="全部">全部<small>'+DATA.sites.length+'</small></button>';
+ DATA.categories.forEach(function(c){if(cnt[c])h+='<button class="chip'+(cat===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'<small>'+cnt[c]+'</small></button>'});
+ $("chips").innerHTML=h;
+}
+$("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cat=b.getAttribute("data-c");chips();render()});
+$("sortseg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;sort=b.getAttribute("data-s");[].forEach.call($("sortseg").children,function(x){x.classList.toggle("on",x===b)});render()});
+$("q").addEventListener("input",render);$("hidesub").addEventListener("change",render);
+fetch("sites.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){
+ DATA=d;$("total").textContent=d.count;$("ver").textContent=d.version;$("scan").textContent="最後掃描 "+d.last_scan;chips();render();
+}).catch(function(){$("out").innerHTML='<div class="empty">無法載入 sites.json</div>'});
+})();
+<\/script>
+</body>
+</html>
