@@ -178,7 +178,7 @@ def main():
             if sid in old:  # 暫時性錯誤：沿用舊資料
                 new_sites[sid] = old[sid]; kept_unverified.append(u)
             continue
-        needs_login = status in (401, 403) or bool(re.search(r"auth\.js", body or ""))
+        needs_login = status in (401, 403) or bool(re.search(r"auth(?:-gate)?\.js|id=[\"']ag-gate|type=[\"']?password", body or "", re.I))
         if c.get("discovered") and not (CJK.search(title or "") and status == 200):
             ignored.append(u + " (" + (title or str(status))[:30] + ")"); continue
         if excl_title.search(title or ""):
