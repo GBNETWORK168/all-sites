@@ -1,8 +1,8 @@
 {
- "version": "版本 115/12/24 18:31",
- "last_scan": "2026-12-24 18:31",
- "generated_at": "2026-12-24T18:31:52.538598+08:00",
- "count": 72,
+ "version": "版本 115/12/25 18:33",
+ "last_scan": "2026-12-25 18:33",
+ "generated_at": "2026-12-25T18:33:52.951504+08:00",
+ "count": 73,
  "categories": [
   "團隊官網與入口",
   "報價與商品試算",
@@ -40,7 +40,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-10-14",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "GBNETWORK168/nanen-home",
    "source": "manual"
   },
@@ -70,7 +70,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -115,7 +115,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-10-20",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "GBNETWORK168/personal-quote",
    "source": "manual"
   },
@@ -310,7 +310,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -325,7 +325,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -355,7 +355,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -370,7 +370,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -385,7 +385,7 @@
    "parent": "四季春快速報價（個人險）",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -400,7 +400,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -418,6 +418,21 @@
    "updated": "2026-12-21",
    "repo": "",
    "source": "manual"
+  },
+  {
+   "id": "u-alloc-calc-pages-dev",
+   "name": "U 系列投資型壽險",
+   "url": "https://u-alloc-calc.pages.dev/",
+   "category": "投資與基金",
+   "desc": "配置與專屬帳戶試算",
+   "host": "Cloudflare Pages",
+   "kind": "獨立站",
+   "parent": "",
+   "auth": false,
+   "added": "2026-12-25",
+   "updated": null,
+   "repo": "",
+   "source": "scan"
   },
   {
    "id": "dividend-tw-pages-dev",
@@ -460,7 +475,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-11-22",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "GBNETWORK168/mortgage-calc",
    "source": "manual"
   },
@@ -505,7 +520,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -520,7 +535,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -535,7 +550,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -550,7 +565,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -565,7 +580,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -670,7 +685,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
@@ -895,7 +910,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-24",
+   "updated": "2026-12-25",
    "repo": "",
    "source": "manual"
   },
