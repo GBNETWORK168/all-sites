@@ -1,8 +1,8 @@
 {
- "version": "版本 115/12/29 18:34",
- "last_scan": "2026-12-29 18:34",
- "generated_at": "2026-12-29T18:34:08.227439+08:00",
- "count": 73,
+ "version": "版本 115/12/30 18:37",
+ "last_scan": "2026-12-30 18:37",
+ "generated_at": "2026-12-30T18:37:01.271001+08:00",
+ "count": 74,
  "categories": [
   "團隊官網與入口",
   "報價與商品試算",
@@ -40,7 +40,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-10-14",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "GBNETWORK168/nanen-home",
    "source": "manual"
   },
@@ -70,7 +70,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -88,6 +88,21 @@
    "updated": null,
    "repo": "",
    "source": "manual"
+  },
+  {
+   "id": "dashin-team-github-io-gongzhen-calc",
+   "name": "共振計畫 策略商品試算",
+   "url": "https://dashin-team.github.io/gongzhen-calc/",
+   "category": "報價與商品試算",
+   "desc": "116年第一季 共振計畫 策略商品試算",
+   "host": "GitHub Pages",
+   "kind": "獨立站",
+   "parent": "",
+   "auth": false,
+   "added": "2026-12-29",
+   "updated": "2026-12-29",
+   "repo": "dashin-team/gongzhen-calc",
+   "source": "github"
   },
   {
    "id": "baojia-fyc-pages-dev",
@@ -115,7 +130,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-10-20",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "GBNETWORK168/personal-quote",
    "source": "manual"
   },
@@ -310,7 +325,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -325,7 +340,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -355,7 +370,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -370,7 +385,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -385,7 +400,7 @@
    "parent": "四季春快速報價（個人險）",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -400,7 +415,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -475,7 +490,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-11-22",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "GBNETWORK168/mortgage-calc",
    "source": "manual"
   },
@@ -520,7 +535,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -535,7 +550,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -550,7 +565,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -565,7 +580,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -580,7 +595,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -655,7 +670,7 @@
    "parent": "",
    "auth": true,
    "added": "2026-10-20",
-   "updated": "2026-12-24",
+   "updated": "2026-12-29",
    "repo": "GBNETWORK168/medical-compare",
    "source": "manual"
   },
@@ -685,7 +700,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
@@ -865,7 +880,7 @@
    "parent": "",
    "auth": false,
    "added": "2026-10-20",
-   "updated": "2026-11-18",
+   "updated": "2026-12-29",
    "repo": "dashin-team/critical-illness",
    "source": "manual"
   },
@@ -910,7 +925,7 @@
    "parent": "南恩通訊處官網",
    "auth": true,
    "added": "2026-12-13",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "repo": "",
    "source": "manual"
   },
